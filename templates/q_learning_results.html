@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Q-Learning Simulation Results</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .state-map { font-size: 0.9em; }
+        .optimal-action { background-color: #d4edda; font-weight: bold; }
+        .max-q { background-color: #ffe0b2; }
+    </style>
+</head>
+<body class="p-4">
+    <div class="container-fluid">
+        <h1 class="mb-4">✅ Q-Learning Simulation Results</h1>
+        <p class="lead">Agent trained over {{ comparison.episodes }} episodes in {{ comparison.duration_s | default('N/A') }}.</p>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card bg-light mb-4">
+                    <div class="card-header">Training Metrics</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Max Q-Value:</strong> {{ comparison.max_q }}</li>
+                        <li class="list-group-item"><strong>Average Q-Value:</strong> {{ comparison.avg_q }}</li>
+                        <li class="list-group-item"><strong>Total States:</strong> 36</li>
+                    </ul>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">Policy Key (B, F, A, T)</div>
+                    <ul class="list-group list-group-flush state-map">
+                        <li class="list-group-item"><strong>Budget (B):</strong> 0 (<2k), 1 (<4k), 2 (≥4k)</li>
+                        <li class="list-group-item"><strong>Family (F):</strong> 0 (<4 members), 1 (≥4 members)</li>
+                        <li class="list-group-item"><strong>Allergy (A):</strong> 0 (No), 1 (Yes)</li>
+                        <li class="list-group-item"><strong>Time (T):</strong> 0 (<5h/w), 1 (<10h/w), 2 (≥10h/w)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">Optimal Policy Map (State → Best Pet)</div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for state, pet in policy.items() %}
+                            <div class="col-6 col-sm-4 col-md-3 mb-2 state-map">
+                                <strong>{{ state }}:</strong> {{ pet|replace('_', ' ')|title }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+
+        <h2 class="mt-4">Q-Table (State x Action)</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>State (B,F,A,T)</th>
+                        {% for pet_name in q_table_pets %}
+                        <th>{{ pet_name|replace('_', ' ')|title }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s_idx in range(q_table|length) %}
+                    {% set state_tuple = [s_idx//12, (s_idx%12)//6, (s_idx%6)//3, s_idx%3] %}
+                    {% set max_q_value = q_table[s_idx]|max %}
+                    <tr>
+                        <td class="bg-info text-white"><strong>{{ state_tuple }}</strong></td>
+                        {% for a_idx in range(q_table_pets|length) %}
+                        {% set q_value = q_table[s_idx][a_idx] %}
+                        <td 
+                            {% if q_value == max_q_value %}
+                            class="optimal-action"
+                            {% elif q_value > 0 %}
+                            class="max-q"
+                            {% endif %}
+                        >
+                            {{ "%.3f"|format(q_value) }}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-5">
+            <a href="{{ url_for('q_learning_simulate') }}" class="btn btn-warning mr-2">Re-run Simulation</a>
+            <a href="{{ url_for('qlearn_route') }}" class="btn btn-primary">Go to Recommendation Form</a>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AO* Strategy Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #fdf6e8; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #e67e22; border-bottom: 3px solid #e67e22; padding-bottom: 10px; text-align: center; }
+        h2 { color: #2c3e50; margin-top: 30px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+        .summary, .error { padding: 15px; border-radius: 6px; margin-bottom: 25px; }
+        .summary { background-color: #fff9e6; border: 1px solid #e67e22; }
+        .error { background-color: #fbe9e7; border: 1px solid #e74c3c; color: #e74c3c; font-weight: bold; text-align: center; }
+        .strategy-box { border: 2px solid #2ecc71; padding: 20px; border-radius: 8px; margin-top: 15px; background-color: #f0fff0; }
+        .strategy-item { margin-bottom: 10px; font-size: 1.1em; }
+        .strategy-item strong { display: inline-block; width: 180px; color: #27ae60; }
+        .graph-section { text-align: center; margin-top: 35px; border-top: 1px solid #ccc; padding-top: 25px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👑 AO* Optimal Strategy Results</h1>
+        
+        {% if error %}
+            <div class="error">
+                Search Failed: {{ error }}<br>
+                Criteria: Goal={{ goal | upper }}, Budget=₹{{ budget }}, Preference={{ preference | upper }}
+            </div>
+        {% else %}
+            <div class="summary">
+                <p><strong>Care Goal:</strong> {{ goal | capitalize }} (Filtered by Purchase Budget: ₹{{ budget }} & Time: {{ time_available }}h)</p>
+                <h2>Minimum Monthly Cost Strategy</h2>
+                <p><strong>Overall Optimal Monthly Cost:</strong> <strong style="color: #e67e22; font-size: 1.2em;">₹{{ total_cost }}</strong></p>
+            </div>
+
+            {% for detail in strategy_details %}
+            <div class="strategy-box">
+                <div class="strategy-item">
+                    <strong>Optimal Pet:</strong> {{ detail.pet | replace('_', ' ') | capitalize }}
+                </div>
+                <div class="strategy-item">
+                    <strong>Required Actions:</strong> {{ detail.action | replace(',', ', ') }}
+                </div>
+                <div class="strategy-item">
+                    <strong>Monthly Cost for Strategy:</strong> ₹{{ detail.cost }}
+                </div>
+            </div>
+            {% endfor %}
+
+        <div class="graph-section">
+            <h2>AO* Strategy Visualization </h2>
+            <img src="{{ graph_url }}" alt="AO* Optimal Strategy Visualization" style="max-width: 100%; height: auto; border: 1px solid #ccc;">
+        </div>
+        {% endif %}
+        
+        <p style="margin-top: 40px; text-align: center;"><a href="{{ url_for('ao_star_pet_form') }}">← Run Another AO* Search</a></p>
+    </div>
+</body>
+</html>

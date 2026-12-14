@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Recommendation</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+    <div class="container">
+        <h1 class="mb-4">🤖 Q-Learning Recommendation</h1>
+        
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('qlearn_route') }}" class="p-4 border rounded shadow-lg bg-light">
+            <h5 class="mb-3">Your Profile</h5>
+            <div class="form-group">
+                <label for="budget">Monthly Budget (₹):</label>
+                <input type="number" class="form-control" id="budget" name="budget" value="{{ budget if budget is defined else 3000 }}" min="100" required>
+            </div>
+            <div class="form-group">
+                <label for="family">Family Size:</label>
+                <input type="number" class="form-control" id="family" name="family" value="{{ family if family is defined else 2 }}" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="allergy">Allergy Concerns?</label>
+                <select class="form-control" id="allergy" name="allergy">
+                    <option value="no" {% if allergy == 'no' %}selected{% endif %}>No</option>
+                    <option value="yes" {% if allergy == 'yes' %}selected{% endif %}>Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="time">Available Care Time (Hours/Week):</label>
+                <input type="number" class="form-control" id="time" name="time" value="{{ time if time is defined else 10 }}" min="1" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Get Recommendation</button>
+        </form>
+
+        {% if qpet is defined %}
+        <div class="alert alert-success mt-4">
+            <h4 class="alert-heading">Optimal Pet Recommendation:</h4>
+            <p class="mb-0 display-4"><strong>{{ qpet|replace('_', ' ')|title }}</strong></p>
+            <hr>
+            <p class="mb-0">Based on the learned policy, this pet maximizes reward (feasibility) for your inputs.</p>
+        </div>
+        {% endif %}
+
+        <div class="mt-5">
+            <a href="{{ url_for('q_learning_simulate') }}" class="btn btn-outline-secondary">Go to Training Results</a>
+        </div>
+    </div>
+</body>
+</html>

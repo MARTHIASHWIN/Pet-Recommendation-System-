@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Clusters</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+        h2 { color: #6c757d; margin-bottom: 30px; }
+        .step-img { margin-bottom: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        table { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <h2 class="text-center"><i class="fas fa-project-diagram"></i> Pet Clustering Steps</h2>
+    <div class="text-center mb-4">
+        <h5>Silhouette Score: {{ silhouette }} | Davies-Bouldin Score: {{ davies }}</h5>
+    </div>
+    <div class="mb-4">
+        {{ table_html | safe }}
+    </div>
+    <div class="row">
+        {% for img in step_images %}
+        <div class="col-md-6 text-center">
+            <img src="{{ img }}" alt="Step Image" class="img-fluid step-img">
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-primary btn-lg"><i class="fas fa-arrow-left"></i> Back to Form</a>
+    </div>
+</div>
+</body>
+</html>

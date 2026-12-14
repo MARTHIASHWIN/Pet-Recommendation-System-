@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Clustering Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .icon {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+        
+        /* Input Summary */
+        .input-summary {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #e0e5ff;
+        }
+        
+        .input-summary h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .input-item {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .input-item strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .input-item span {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-card.prolog {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .result-card h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result-card .pet-name {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .result-card .care-time {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        /* Match Status */
+        .match-status {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .match-status.match {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .match-status.mismatch {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+        
+        /* Cluster Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .metric-card {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            text-align: center;
+        }
+        
+        .metric-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .metric-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* Cluster Members */
+        .cluster-section {
+            margin-bottom: 40px;
+        }
+        
+        .cluster-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .member-card {
+            background: white;
+            border: 2px solid #e0e5ff;
+            border-radius: 10px;
+            padding: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .member-card .pet-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .member-card .time {
+            color: #667eea;
+            font-size: 0.95em;
+        }
+        
+        /* All Clusters */
+        .all-clusters {
+            margin-bottom: 40px;
+        }
+        
+        .cluster-details {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .cluster-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e5ff;
+        }
+        
+        .cluster-header h3 {
+            color: #667eea;
+            font-size: 1.3em;
+        }
+        
+        .cluster-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-item .label {
+            font-size: 0.85em;
+            color: #666;
+            display: block;
+        }
+        
+        .stat-item .value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        /* Visualizations */
+        .viz-section {
+            margin-bottom: 40px;
+        }
+        
+        .viz-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .viz-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .viz-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9ff;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">🐾</div>
+            <h1>Pet Clustering Analysis Results</h1>
+        </div>
+        
+        <!-- Input Summary -->
+        <div class="input-summary">
+            <h3>📝 Your Input Parameters</h3>
+            <div class="input-grid">
+                <div class="input-item">
+                    <strong>Kids Friendly:</strong>
+                    <span>{{ kids_ok }}</span>
+                </div>
+                <div class="input-item">
+                    <strong>Budget:</strong>
+                    <span>₹{{ cost }}</span>
+                </div>
+                <div class="input-item">
+                    <strong>Pet Type:</strong>
+                    <span>{{ pet_type }}</span>
+                </div>
+                <div class="input-item">
+                    <strong>Allergy Friendly:</strong>
+                    <span>{{ allergy_ok }}</span>
+                </div>
+                <div class="input-item">
+                    <strong>Housing:</strong>
+                    <span>{{ housing_need }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comparison Results -->
+        <div class="comparison-section">
+            <div class="result-card prolog">
+                <h2>🎯 Prolog Recommendation</h2>
+                <div class="pet-name">{{ prolog_pet }}</div>
+                <div class="care-time">⏱️ Care Time: {{ prolog_time }} min/day</div>
+            </div>
+            
+            <div class="result-card">
+                <h2>🤖 ML Clustering Recommendation</h2>
+                <div class="pet-name">{{ clustering_pet }}</div>
+                <div class="care-time">⏱️ Care Time: {{ cluster_time }} min/day</div>
+            </div>
+        </div>
+        
+        <!-- Match Status -->
+        <div class="match-status {% if mismatch %}mismatch{% else %}match{% endif %}">
+            {% if mismatch %}
+                ⚠️ Recommendations differ - ML found alternative based on similar patterns
+            {% else %}
+                ✅ Perfect Match! Both systems agree on the recommendation
+            {% endif %}
+        </div>
+        
+        <!-- Cluster Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Your Cluster</h3>
+                <div class="value">{{ Input_Cluster }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Total Clusters</h3>
+                <div class="value">{{ Total_Clusters }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Total Pets Analyzed</h3>
+                <div class="value">{{ Total_Pets }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Silhouette Score</h3>
+                <div class="value">{{ Silhouette_Score }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Davies-Bouldin Index</h3>
+                <div class="value">{{ Davies_Bouldin_Index }}</div>
+            </div>
+        </div>
+        
+        <!-- Your Cluster Members -->
+        <div class="cluster-section">
+            <h2>🎯 Pets in Your Cluster (Cluster {{ Input_Cluster }})</h2>
+            <div class="members-grid">
+                {% for member in Cluster_Members %}
+                <div class="member-card">
+                    <div class="pet-name">🐾 {{ member.pet }}</div>
+                    <div class="time">⏱️ {{ member.avg_time }} min/day</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- All Clusters Details -->
+        <div class="all-clusters">
+            <h2>📊 All Clusters Overview</h2>
+            {% for cluster_id, pets in All_Clusters_Detailed.items() %}
+            <div class="cluster-details">
+                <div class="cluster-header">
+                    <h3>Cluster {{ cluster_id }}</h3>
+                    {% if cluster_id == Input_Cluster %}
+                    <span style="background: #667eea; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9em;">
+                        YOUR CLUSTER
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <div class="cluster-stats">
+                    <div class="stat-item">
+                        <span class="label">Total Pets</span>
+                        <span class="value">{{ Cluster_Statistics[cluster_id].total_pets }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Unique Pets</span>
+                        <span class="value">{{ Cluster_Statistics[cluster_id].unique_pets }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Avg Time</span>
+                        <span class="value">{{ Cluster_Statistics[cluster_id].avg_time }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Range</span>
+                        <span class="value">{{ Cluster_Statistics[cluster_id].min_time }}-{{ Cluster_Statistics[cluster_id].max_time }}</span>
+                    </div>
+                </div>
+                
+                <div class="members-grid">
+                    {% for pet in pets %}
+                    <div class="member-card">
+                        <div class="pet-name">{{ pet.pet }}</div>
+                        <div class="time">⏱️ {{ pet.avg_time }} min | Count: {{ pet.count }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Elbow Plot -->
+        <div class="viz-section">
+            <h2>📈 Elbow Method Analysis</h2>
+            <div class="viz-container">
+                <img src="data:image/png;base64,{{ Elbow_Plot }}" alt="Elbow Plot">
+                <p style="margin-top: 15px; color: #666;">
+                    The elbow plot helps determine the optimal number of clusters. 
+                    The chosen K={{ Total_Clusters }} minimizes within-cluster variance.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Cluster Visualization -->
+        <div class="viz-section">
+            <h2>🗺️ 2D Cluster Visualization</h2>
+            <div class="viz-container">
+                <img src="data:image/png;base64,{{ Cluster_Plot }}" alt="Cluster Visualization">
+                <p style="margin-top: 15px; color: #666;">
+                    All {{ Total_Pets }} pets visualized in 2D space using PCA. 
+                    Your cluster is highlighted with gold stars ⭐
+                </p>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="/clustering_form" class="btn btn-primary">🔄 Try Again</a>
+            <a href="/" class="btn btn-secondary">🏠 Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

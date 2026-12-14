@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Recommendation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .feature-card {
+            transition: transform 0.3s;
+            cursor: pointer;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .section-header {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section-header">
+            <h1>🐾 Pet Recommendation System</h1>
+            <p class="lead mb-0">Find your perfect pet companion using AI and Expert Knowledge</p>
+        </div>
+
+        <!-- Main Pet Recommendation -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h3>🏠 Find Your Perfect Pet</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="/result">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Home Type:</label>
+                                    <select name="home" class="form-select" required>
+                                        <option value="apartment">Apartment</option>
+                                        <option value="villa">Villa</option>
+                                        <option value="flat">Flat</option>
+                                        <option value="hostel">Hostel</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Family Size:</label>
+                                    <input type="number" name="family" class="form-select" 
+                                           min="1" max="10" value="2" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Time Available (mins):</label>
+                                    <input type="number" name="time" class="form-control" value="5" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Budget (₹):</label>
+                                    <input type="number" name="budget" class="form-control" 
+                                           min="400" max="10000" value="3000" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Allergy Safe?</label>
+                                    <select name="allergy" class="form-select" required>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Pet Type Preference:</label>
+                                    <select name="pref" class="form-select" required>
+                                        <option value="any">Any</option>
+                                        <option value="mammal">Mammal</option>
+                                        <option value="bird">Bird</option>
+                                        <option value="fish">Fish</option>
+                                        <option value="reptile">Reptile</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label">Housing Ready:</label>
+                                    <select name="house_ready" class="form-select" required>
+                                        <option value="none">None</option>
+                                        <option value="cage">Cage</option>
+                                        <option value="tank">Tank</option>
+                                        <option value="terrarium">Terrarium</option>
+                                        <option value="pond">Pond</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    Find My Perfect Pet 🐾
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Machine Learning Features -->
+        <div class="section-header">
+            <h2>🤖 Machine Learning Analysis</h2>
+            <p class="mb-0">Advanced AI-powered pet recommendations and analysis</p>
+        </div>
+
+        <div class="row mb-4">
+            <!-- Classification -->
+            <div class="col-md-4 mb-3">
+                <div class="card feature-card bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="card-body text-white text-center">
+                        <h2>🎯</h2>
+                        <h4>Classification</h4>
+                        <p>Compare Prolog rules vs Decision Tree ML predictions</p>
+                        <a href="/compare_form" class="btn btn-light btn-lg w-100">
+                            Compare Predictions
+                        </a>
+                        <a href="/ml_predict_form" class="btn btn-outline-light mt-2 w-100">
+                            ML Only
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regression -->
+            <div class="col-md-4 mb-3">
+                <div class="card feature-card bg-gradient" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="card-body text-white text-center">
+                        <h2>⏱️</h2>
+                        <h4>Regression</h4>
+                        <p>Predict daily care time using Linear Regression</p>
+                        <a href="/regression_form" class="btn btn-light btn-lg w-100">
+                            Predict Care Time
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clustering -->
+            <div class="col-md-4 mb-3">
+                <div class="card feature-card bg-gradient" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="card-body text-white text-center">
+                        <h2>🔍</h2>
+                        <h4>Clustering</h4>
+                        <p>Find similar pets using K-Means clustering</p>
+                        <a href="/clustering_form" class="btn btn-light btn-lg w-100">
+                            Analyze Clusters
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Algorithms -->
+        <div class="section-header">
+            <h2>🔎 Search Algorithms</h2>
+            <p class="mb-0">Explore optimal pet transitions and strategies</p>
+        </div>
+
+    <div class="row mb-4">
+
+        <!-- A* Search -->
+        <div class="col-md-6 mb-3">
+            <div class="card feature-card">
+                <div class="card-header bg-info text-white text-center">
+                    <h4>⭐ A* Search Algorithm</h4>
+                </div>
+                <div class="card-body">
+                    <form method="GET" action="/a_star_pet_form">
+                        <button type="submit" class="btn btn-info w-100">
+                            Find Optimal Path
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- AO* Search -->
+        <div class="col-md-6 mb-3">
+            <div class="card feature-card">
+                <div class="card-header bg-success text-white text-center">
+                    <h4>🎲 AO* Search Algorithm</h4>
+                </div>
+                <div class="card-body">
+                    <form method="GET" action="/ao_star_pet_form">
+                        <button type="submit" class="btn btn-success w-100">
+                            Find Strategy
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Q-Learning (UPDATED) -->
+    <div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card feature-card">
+        <div class="card-header bg-warning text-dark text-center">
+            <h4>🧠 Q-Learning Reinforcement Learning</h4>
+        </div>
+        <div class="card-body">
+            <div class="row gy-3">
+            <!-- Recommendation form (existing) -->
+            <div class="col-lg-7">
+                <form method="POST" action="/qlearn" class="row g-2">
+                
+                </form>
+            </div>
+
+            <!-- Training & Tools column -->
+            <div class="col-lg-5">
+                <div class="p-3" style="background:#fff8e6;border-radius:8px;border:1px solid #fde3a7;">
+                <h5 class="mb-2">Train & Inspect Agent</h5>
+                <p class="small text-muted mb-3">Train the Q-learning agent (simulated environment) and view learned policy.</p>
+
+                <!-- Train Agent (opens modal with episodes input) -->
+                <div class="d-grid gap-2 mb-2">
+                    <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#trainAgentModal">
+                    ⚙️ Train Agent (set episodes)
+                    </button>
+
+                    <!-- Quick-train shortcuts -->
+                    <div class="d-flex gap-2">
+                    <form method="POST" action="/q_learning_simulate" style="flex:1">
+                        <input type="hidden" name="episodes" value="100">
+                        <button class="btn btn-sm btn-light w-100">Train 100</button>
+                    </form>
+                    <form method="POST" action="/q_learning_simulate" style="flex:1">
+                        <input type="hidden" name="episodes" value="500">
+                        <button class="btn btn-sm btn-light w-100">Train 500</button>
+                    </form>
+                    <form method="POST" action="/q_learning_simulate" style="flex:1">
+                        <input type="hidden" name="episodes" value="2000">
+                        <button class="btn btn-sm btn-light w-100">Train 2000</button>
+                    </form>
+                    </div>
+                </div>
+
+                <!-- View results -->
+                <div class="d-grid gap-2 mt-3">
+                    <a href="/q_learning_simulate" class="btn btn-primary">📈 View Policy & Q-Table</a>
+                    <a href="/q_learning_feedback" class="btn btn-outline-primary">✉️ Give Feedback</a>
+                </div>
+
+                <p class="small text-muted mt-3 mb-0">Tip: train the agent before requesting recommendations to get improved suggestions.</p>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Train Agent Modal -->
+    <div class="modal fade" id="trainAgentModal" tabindex="-1" aria-labelledby="trainAgentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <form method="POST" action="/q_learning_simulate">
+            <div class="modal-header">
+                <h5 class="modal-title" id="trainAgentModalLabel">Train Q-Learning Agent</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-2">
+                <label for="episodesInput" class="form-label">Episodes</label>
+                <input id="episodesInput" name="episodes" type="number" min="10" max="20000" value="500" class="form-control" required>
+                <div class="form-text">More episodes → more learning (longer runtime).</div>
+                </div>
+                <div class="mb-0">
+                <label for="seedInput" class="form-label">Random Seed (optional)</label>
+                <input id="seedInput" name="seed" type="number" class="form-control" placeholder="Leave blank for random">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Start Training</button>
+            </div>
+            </form>
+        </div>
+        </div>
+    </div>
+    </div>
+    <!-- End Q-Learning (UPDATED) -->
+
+        <!-- Footer -->
+        <div class="card">
+            <div class="card-body text-center">
+                <p class="mb-0">
+                    <strong>Pet Recommendation System</strong> - Combining Expert Knowledge (Prolog) 
+                    with Machine Learning for Intelligent Pet Recommendations
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

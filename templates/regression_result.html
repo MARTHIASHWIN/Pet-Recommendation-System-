@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Care Time — Results</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg,#cfd9df 0%,#e2ebf0 100%);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      padding:28px 0;
+      min-height:100vh;
+    }
+    .panel {
+      max-width:1100px;
+      margin:0 auto;
+      background:white;
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 24px 60px rgba(0,0,0,0.12);
+    }
+    .badge-soft { background: linear-gradient(90deg,#fff 0%,#f3f6ff 100%); border-radius:10px; padding:8px 12px; display:inline-block; }
+    h1 { color:#2b2b2b; font-weight:700; }
+    .card-soft { border-radius:12px; padding:16px; background: linear-gradient(135deg,#fff0d6,#fff8f1); }
+    .metric { background:#fff; padding:12px; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.04); text-align:center; }
+    .muted { color:#6c757d; }
+    .success { color:#16a34a; font-weight:700; }
+    .warn { color:#d97706; font-weight:700; }
+    .danger { color:#dc2626; font-weight:700; }
+    .actions .btn { border-radius:999px; padding:10px 20px; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1>Care Time Prediction</h1>
+        <div class="muted">Inputs: <span class="badge-soft">{{ kids_ok|capitalize }}</span>
+          <span class="badge-soft">₹{{ cost }}</span>
+          <span class="badge-soft">{{ pet_type|capitalize }}</span>
+          <span class="badge-soft">{{ allergy_ok|capitalize }}</span>
+          <span class="badge-soft">{{ housing_need|capitalize }}</span>
+        </div>
+      </div>
+      <div class="text-end">
+        <a href="/regression_form" class="btn btn-outline-primary">🔁 New prediction</a>
+        <a href="/" class="btn btn-outline-secondary ms-2">🏠 Home</a>
+      </div>
+    </div>
+
+    <div class="row gx-4 gy-3">
+      <div class="col-md-6">
+        <div class="card-soft">
+          <h5 class="mb-2">🤖 ML Prediction</h5>
+          <div class="d-flex align-items-end">
+            <div style="font-size:42px; font-weight:800; color:#b91c1c;">
+              {% if ml_predicted == "N/A" %}
+                N/A
+              {% else %}
+                {{ ml_predicted }}
+              {% endif %}
+            </div>
+            <div class="muted ms-3">minutes/day</div>
+          </div>
+          <p class="muted mt-2">Predicted by Linear Regression trained on the dataset.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-soft">
+          <h5 class="mb-2">🧠 Prolog / Rule-Based</h5>
+          <div class="d-flex align-items-end">
+            <div style="font-size:42px; font-weight:800; color:#0f766e;">
+              {% if prolog_predicted == "N/A" %}
+                N/A
+              {% else %}
+                {{ prolog_predicted }}
+              {% endif %}
+            </div>
+            <div class="muted ms-3">minutes/day</div>
+          </div>
+          <p class="muted mt-2">Estimated by Prolog rules (care_time / predict_care).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-3 g-3">
+      <div class="col-md-4">
+        <div class="metric">
+          <div class="muted">MAE (CV)</div>
+          <div style="font-size:22px; font-weight:800;">
+            {% if mae != "N/A" %} {{ mae }} {% else %} N/A {% endif %}
+          </div>
+          <div class="muted">minutes</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric">
+          <div class="muted">RMSE (CV)</div>
+          <div style="font-size:22px; font-weight:800;">
+            {% if rmse != "N/A" %} {{ rmse }} {% else %} N/A {% endif %}
+          </div>
+          <div class="muted">minutes</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric">
+          <div class="muted">ML ⇔ Prolog</div>
+          <div style="font-size:22px; font-weight:800;">
+            {% if diff != "N/A" %} {{ diff }} {% else %} N/A {% endif %}
+          </div>
+          <div class="muted">abs diff (minutes)</div>
+        </div>
+      </div>
+    </div>
+
+    {% if ml_predicted != "N/A" and prolog_predicted != "N/A" %}
+    <div class="mt-4 p-3" style="background:#fff; border-radius:10px;">
+      <h5>Comparison</h5>
+      <div class="d-flex gap-3 align-items-center">
+        <div>
+          <strong>Absolute difference:</strong>
+          <div style="font-size:20px;">{{ diff }} minutes</div>
+        </div>
+        <div>
+          <strong>Percent difference:</strong>
+          <div style="font-size:20px;">{% if percent_diff is not none %} {{ percent_diff }}% {% else %} N/A {% endif %}</div>
+        </div>
+        <div class="ms-auto">
+          {% if diff < 5 %}
+            <div class="success">✅ Very close — agree</div>
+          {% elif diff < 15 %}
+            <div class="warn">⚠️ Moderate difference — inspect features / KB</div>
+          {% else %}
+            <div class="danger">❌ Significant difference — review rules & data</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="/regression_form" class="btn btn-primary actions">Try another prediction</a>
+      <a href="/" class="btn btn-outline-secondary actions ms-2">Back to Home</a>
+    </div>
+
+    <div class="muted text-center mt-3 small">If you need to tweak Prolog signatures (atoms vs numeric flags) update <code>pets.pl</code> or open the server logs for the exact Prolog error.</div>
+
+  </div>
+</body>
+</html>

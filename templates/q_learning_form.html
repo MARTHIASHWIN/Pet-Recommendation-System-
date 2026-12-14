@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Q-Learning Pet Simulation</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+    <div class="container">
+        <h1 class="mb-4">🧠 Q-Learning Agent Training</h1>
+        <p class="lead">Configure and run the pet recommendation agent simulation. <a href="{{ url_for('qlearn_route') }}">Go to Recommendation Form</a></p>
+
+        <form method="POST" action="{{ url_for('q_learning_simulate') }}" class="p-4 border rounded shadow-sm">
+            <div class="form-group">
+                <label for="episodes">Training Episodes (N):</label>
+                <input type="number" class="form-control" id="episodes" name="episodes" value="1000" min="1" required>
+                <small class="form-text text-muted">More episodes lead to a more stable policy.</small>
+            </div>
+            <div class="form-group">
+                <label for="seed">Random Seed (Optional):</label>
+                <input type="number" class="form-control" id="seed" name="seed" placeholder="Enter a number for reproducibility">
+                <small class="form-text text-muted">Use a seed to get the same results every time.</small>
+            </div>
+            <button type="submit" class="btn btn-success btn-lg">Start Q-Learning Simulation</button>
+        </form>
+
+    </div>
+</body>
+</html>

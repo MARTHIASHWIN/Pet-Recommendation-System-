@@ -1,0 +1,10 @@
+// AO* Graph
+digraph {
+	rankdir=TB
+	node [fontname=Helvetica]
+	Goal [label=Goal fillcolor=lightgreen shape=circle style=filled]
+	cat_persian [label=cat_persian fillcolor=lightgreen shape=circle style=filled]
+	cat_persian_AND [label=cat_persian_AND fillcolor=lightgoldenrod peripheries=2 shape=box style=filled]
+	Goal -> cat_persian_AND [label=choose color=goldenrod penwidth=2]
+	cat_persian_AND -> cat_persian [label="play_time,weight_food,grooming" color=goldenrod penwidth=2]
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommended Pets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+        h2 { color: #0d6efd; margin-bottom: 30px; }
+        .card { border-radius: 15px; box-shadow: 0 6px 25px rgba(0,0,0,0.15); margin-bottom: 20px; }
+        .btn-back { margin-top: 20px; }
+        img { max-width: 150px; }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <h2 class="text-center"><i class="fas fa-dog"></i> Recommended Pets</h2>
+    <div class="row">
+        {% for pet in recommended_pets %}
+        <div class="col-md-4">
+            <div class="card p-3 text-center">
+                <h4 class="mb-2">{{ pet.name.replace('_',' ').capitalize() }}</h4>
+                <p><strong>Tasks:</strong> {{ pet.tasks }}</p>
+                <p><strong>Care List:</strong> {{ pet.care | join(', ') }}</p>
+                <img src="{{ pet.chart }}" alt="Care Chart">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center btn-back">
+        <a href="/" class="btn btn-primary btn-lg"><i class="fas fa-arrow-left"></i> Back to Form</a>
+    </div>
+</div>
+</body>
+</html>

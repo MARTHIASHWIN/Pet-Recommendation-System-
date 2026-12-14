@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AO* Pet Strategy</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #e67e22; border-bottom: 3px solid #e67e22; padding-bottom: 10px; margin-bottom: 20px; text-align: center; }
+        label { display: block; margin-top: 20px; font-weight: bold; color: #2c3e50; }
+        input[type="number"], select { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        button { background-color: #e67e22; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; margin-top: 30px; font-size: 18px; width: 100%; transition: background-color 0.3s; }
+        button:hover { background-color: #d35400; }
+        small { display: block; color: #7f8c8d; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⭐ AO* Optimal Strategy Finder</h1>
+        <p>Finds the single pet/care strategy with the minimum monthly cost that meets your criteria.</p>
+        
+        <form action="{{ url_for('ao_star_pet_result') }}" method="POST">
+            
+            <label for="goal">Care Goal:</label>
+            <select id="goal" name="goal" required>
+                <option value="maintenance" selected>Maintenance</option>
+                <option value="weight_loss">Weight Loss</option>
+                <option value="weight_gain">Weight Gain</option>
+            </select>
+
+            <label for="budget">Max Pet Purchase Cost (₹):</label>
+            <input type="number" id="budget" name="budget" value="4000" min="100" required>
+            <small>Filters out pets whose initial purchase cost is above this amount.</small>
+
+            <label for="time">Time Available (Hours/Day):</label>
+            <input type="number" id="time" name="time" value="1" min="1" max="24" required>
+            <small>Filters out pets whose basic care time exceeds this limit.</small>
+
+            <label for="preference">Pet Type Preference:</label>
+            <select id="preference" name="preference" required>
+                <option value="any" selected>Any Type</option>
+                <option value="mammal">Mammal</option>
+                <option value="bird">Bird</option>
+                <option value="fish">Fish</option>
+                <option value="reptile">Reptile</option>
+            </select>
+
+            <button type="submit">Find Optimal AO* Strategy</button>
+        </form>
+    </div>
+</body>
+</html>

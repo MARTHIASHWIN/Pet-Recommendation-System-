@@ -1,0 +1,17 @@
+// AO* Pet Care Strategy
+digraph {
+	rankdir=TB
+	node [shape=box style=filled]
+	root [label="GOAL: weight_loss
+Budget Strategy" fillcolor=lightgoldenrod1 shape=ellipse]
+	step_0 [label="dog_pug
+walks,portion_control,play
+₹1800" fillcolor=lightgreen]
+	root -> step_0 [label=Start]
+	step_1 [label="dog_labrador
+exercise_daily,diet_control,vet_checkup
+₹2000" fillcolor=lightcoral]
+	step_0 -> step_1 [label=Final]
+	label="Total Strategy Cost: ₹3800\nSteps: 2"
+	fontsize=14
+}

@@ -1,0 +1,16 @@
+// Family Tree
+digraph {
+	rankdir=TB size=10
+	john -> mary [label=parent]
+	john -> tom [label=parent]
+	tom -> anna [label=parent]
+	alex -> ben [label=parent]
+	michael -> john [label=parent]
+	saran -> susan [label=parent]
+	susan -> mary [label=parent]
+	susan -> tom [label=parent]
+	lisa -> anna [label=parent]
+	mary -> ben [label=parent]
+	linda -> john [label=parent]
+	sharmi -> susan [label=parent]
+}

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparison Results - Prolog vs ML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .result-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .result-box h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .result-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 10px 0;
+        }
+        .matched {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+        .not-matched {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .input-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .input-details h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .metrics-section {
+            background: #fff3cd;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #ffc107;
+        }
+        .metrics-section h3 {
+            color: #856404;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .metric-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .metric-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        .metric-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .pac-section {
+            background: #d1ecf1;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #17a2b8;
+        }
+        .pac-section h3 {
+            color: #0c5460;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        .pac-status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .pac-sufficient {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        .pac-insufficient {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        .tree-image {
+            width: 100%;
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .back-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: transform 0.3s;
+        }
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .formula {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 Prolog vs ML Comparison Results</h1>
+        
+        <div class="input-details">
+            <h3>📝 Input Parameters</h3>
+            <div class="input-row">
+                <span><strong>Kids Friendly:</strong></span>
+                <span>{{ kids_ok }}</span>
+            </div>
+            <div class="input-row">
+                <span><strong>Budget:</strong></span>
+                <span>₹{{ cost }}</span>
+            </div>
+            <div class="input-row">
+                <span><strong>Pet Type:</strong></span>
+                <span>{{ pet_type }}</span>
+            </div>
+            <div class="input-row">
+                <span><strong>Allergy Safe:</strong></span>
+                <span>{{ allergy_ok }}</span>
+            </div>
+            <div class="input-row">
+                <span><strong>Housing Need:</strong></span>
+                <span>{{ housing_need }}</span>
+            </div>
+        </div>
+
+        <div class="results-grid">
+            <div class="result-box">
+                <h2>🧠 Prolog Prediction</h2>
+                <div class="result-value">{{ prolog_result }}</div>
+                <p>Rule-based logical inference</p>
+            </div>
+            <div class="result-box">
+                <h2>🤖 ML Prediction</h2>
+                <div class="result-value">{{ ml_result }}</div>
+                <p>Decision Tree Classification</p>
+            </div>
+        </div>
+
+        <div class="result-box {% if matched %}matched{% else %}not-matched{% endif %}">
+            <h2>⚖️ Prediction Match Status</h2>
+            <div class="result-value">
+                {% if matched %}
+                    ✅ MATCHED
+                {% else %}
+                    ❌ DIFFERENT
+                {% endif %}
+            </div>
+            <p>
+                {% if matched %}
+                    Both systems agree on the recommendation!
+                {% else %}
+                    The systems suggest different pets. Consider both recommendations.
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Model Performance Metrics -->
+        <div class="metrics-section">
+            <h3>📊 Model Performance Metrics</h3>
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <div class="metric-label">Test Accuracy</div>
+                    <div class="metric-value">{{ model_data.test_accuracy }}%</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Train Accuracy</div>
+                    <div class="metric-value">{{ model_data.train_accuracy }}%</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Max Depth</div>
+                    <div class="metric-value">{{ model_data.max_depth }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Tree Nodes</div>
+                    <div class="metric-value">{{ model_data.n_nodes }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Tree Leaves</div>
+                    <div class="metric-value">{{ model_data.n_leaves }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Training Samples</div>
+                    <div class="metric-value">{{ model_data.n_samples }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VC Dimension Section -->
+        <div class="metrics-section">
+            <h3>🎓 VC Dimension Analysis</h3>
+            <div class="info-box">
+                <p><strong>What is VC Dimension?</strong></p>
+                <p>The Vapnik-Chervonenkis (VC) dimension measures the capacity/complexity of a learning model. 
+                   It represents the maximum number of points that can be shattered (perfectly separated) by the model.</p>
+            </div>
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <div class="metric-label">VC Dimension</div>
+                    <div class="metric-value">{{ model_data.vc_dimension }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Number of Features</div>
+                    <div class="metric-value">{{ model_data.n_features }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Actual Tree Depth</div>
+                    <div class="metric-value">{{ model_data.actual_depth }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Generalization Bound</div>
+                    <div class="metric-value">{{ model_data.generalization_bound }}%</div>
+                </div>
+            </div>
+            <div class="formula">
+                <strong>Formula:</strong> VC_dim ≈ n_features × 2^max_depth<br>
+                = {{ model_data.n_features }} × 2^{{ model_data.max_depth }} = {{ model_data.vc_dimension }}
+            </div>
+            <div class="info-box">
+                <p><strong>Interpretation:</strong> A higher VC dimension means the model can learn more complex patterns, 
+                   but also increases the risk of overfitting. The generalization bound indicates the expected error on unseen data.</p>
+            </div>
+        </div>
+
+        <!-- PAC Learning Section -->
+        <div class="pac-section">
+            <h3>🎯 PAC Learning Analysis</h3>
+            <div class="info-box">
+                <p><strong>What is PAC Learning?</strong></p>
+                <p>Probably Approximately Correct (PAC) learning provides theoretical guarantees about how many training 
+                   examples are needed to learn a concept with high confidence and low error.</p>
+            </div>
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <div class="metric-label">Required Samples (m)</div>
+                    <div class="metric-value">{{ model_data.pac_sample_complexity }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Actual Samples (n)</div>
+                    <div class="metric-value">{{ model_data.n_samples }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Error Tolerance (ε)</div>
+                    <div class="metric-value">{{ model_data.epsilon }}</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Confidence (1-δ)</div>
+                    <div class="metric-value">{{ (1 - model_data.delta) * 100 }}%</div>
+                </div>
+            </div>
+            <div class="pac-status {% if model_data.pac_sufficient %}pac-sufficient{% else %}pac-insufficient{% endif %}">
+                {% if model_data.pac_sufficient %}
+                    ✅ PAC Learning Conditions SATISFIED
+                    <p style="margin-top: 10px; font-weight: normal;">
+                        We have sufficient samples ({{ model_data.n_samples }} ≥ {{ model_data.pac_sample_complexity }}) 
+                        to guarantee learning with {{ (1 - model_data.delta) * 100 }}% confidence and {{ model_data.epsilon * 100 }}% error tolerance.
+                    </p>
+                {% else %}
+                    ⚠️ PAC Learning Conditions NOT FULLY SATISFIED
+                    <p style="margin-top: 10px; font-weight: normal;">
+                        More samples recommended. Current: {{ model_data.n_samples }}, Required: {{ model_data.pac_sample_complexity }}.
+                    </p>
+                {% endif %}
+            </div>
+            <div class="formula">
+                <strong>PAC Sample Complexity Formula:</strong><br>
+                m ≥ (1/ε) × (VC_dim × log(1/ε) + log(1/δ))<br>
+                m ≥ (1/{{ model_data.epsilon }}) × ({{ model_data.vc_dimension }} × log(1/{{ model_data.epsilon }}) + log(1/{{ model_data.delta }}))<br>
+                m ≥ {{ model_data.pac_sample_complexity }} samples
+            </div>
+            <div class="info-box">
+                <p><strong>Parameters:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>ε (epsilon)</strong>: Maximum acceptable error rate = {{ model_data.epsilon }}</li>
+                    <li><strong>δ (delta)</strong>: Maximum acceptable failure probability = {{ model_data.delta }}</li>
+                    <li><strong>1-δ</strong>: Confidence level = {{ (1 - model_data.delta) * 100 }}%</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Decision Tree Visualization -->
+        <h3 style="color: #667eea; margin: 30px 0 15px 0;">🌲 Decision Tree Visualization</h3>
+        <img src="{{ decision_tree_url }}" alt="Decision Tree" class="tree-image">
+
+        <div style="text-align: center;">
+            <a href="/" class="back-button">🏠 Back to Home</a>
+            <a href="/compare_form" class="back-button">🔄 Try Another Comparison</a>
+        </div>
+    </div>
+</body>
+</html>

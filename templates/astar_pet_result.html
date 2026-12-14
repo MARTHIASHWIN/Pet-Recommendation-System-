@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>A* Search Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #ecf0f1; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #3498db; border-bottom: 3px solid #3498db; padding-bottom: 10px; text-align: center; }
+        h2 { color: #2c3e50; margin-top: 30px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+        .summary, .error { padding: 15px; border-radius: 6px; margin-bottom: 25px; }
+        .summary { background-color: #e8f5e9; border: 1px solid #2ecc71; }
+        .error { background-color: #fbe9e7; border: 1px solid #e74c3c; color: #e74c3c; font-weight: bold; text-align: center; }
+        .details-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.95em; }
+        .details-table th, .details-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .details-table th { background-color: #f2f2f2; }
+        .graph-section { text-align: center; margin-top: 35px; border-top: 1px solid #ccc; padding-top: 25px; }
+        .path-string { background-color: #f7f9f9; padding: 10px; border-radius: 4px; display: block; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ A* Pet Selection Results</h1>
+        
+        {% if error %}
+            <div class="error">
+                Search Failed: {{ error }}<br>
+                Attempted Query: {{ start_pet | upper }} → {{ goal_pet | upper }}
+            </div>
+        {% else %}
+            <div class="summary">
+                <p><strong>Goal:</strong> {{ goal_pet | capitalize }} (Starting from {{ start_pet | capitalize }})</p>
+                <h2>Optimal Path Found</h2>
+                <p><strong>Total Cumulative Cost (g(n)):</strong> <strong style="color: #e67e22; font-size: 1.2em;">₹{{ total_cost }}</strong></p>
+                <p><strong>Path:</strong> <code class="path-string">{{ path | join(' → ') }}</code></p>
+            </div>
+
+            <h2>Path Details (Step-by-Step)</h2>
+            <table class="details-table">
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Pet Name</th>
+                        <th>Type</th>
+                        <th>Cost (Purchase/Upgrade)</th>
+                        <th>Daily Care (Min)</th>
+                        <th>Kids OK</th>
+                        <th>Allergy OK</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for detail in path_details %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ detail.name | replace('_', ' ') | capitalize }}</strong></td>
+                        <td>{{ detail.type | capitalize }}</td>
+                        <td>
+                            {% if loop.index == 1 and detail.name != 'none' %}
+                                Purchase: ₹{{ detail.cost }}
+                            {% elif detail.name != 'none' %}
+                                Upgrade: ₹{{ detail.cost }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ detail.care_time }}</td>
+                        <td>{{ detail.kids_ok | capitalize }}</td>
+                        <td>{{ detail.allergy_ok | capitalize }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="graph-section">
+            <h2>A* Path Visualization </h2>
+            <img src="{{ graph_url }}" alt="A* Search Path Visualization" style="max-width: 100%; height: auto; border: 1px solid #ccc;">
+        </div>
+        {% endif %}
+        
+        <p style="margin-top: 40px; text-align: center;"><a href="{{ url_for('a_star_pet_form') }}">← Run Another A* Search</a></p>
+    </div>
+</body>
+</html>

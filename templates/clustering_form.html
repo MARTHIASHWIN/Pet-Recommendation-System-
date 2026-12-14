@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Clustering Analysis - Input Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">🐾</div>
+            <h1>Pet Clustering Analysis</h1>
+            <p>Discover pet recommendations using ML clustering</p>
+        </div>
+        
+        <div class="info-box">
+            <h3>🤖 About Clustering</h3>
+            <p>
+                This tool uses <strong>K-Means clustering</strong> to group similar pets together 
+                based on their characteristics. It will compare the ML-based recommendation 
+                with Prolog's rule-based system and show you which cluster your preferences 
+                fall into.
+            </p>
+        </div>
+        
+        <form method="POST" action="/clustering_predict">
+            <div class="form-group">
+                <label for="kids_ok">🧒 Good with Kids?</label>
+                <select name="kids_ok" id="kids_ok" required>
+                    <option value="">-- Select --</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="cost">💰 Budget (₹)</label>
+                <input type="number" 
+                       name="cost" 
+                       id="cost" 
+                       min="300" 
+                       max="10000" 
+                       step="100" 
+                       placeholder="e.g., 3000" 
+                       required>
+            </div>
+            
+            <div class="form-group">
+                <label for="type">🏠 Pet Type Preference</label>
+                <select name="type" id="type" required>
+                    <option value="">-- Select --</option>
+                    <option value="mammal">Mammal</option>
+                    <option value="bird">Bird</option>
+                    <option value="fish">Fish</option>
+                    <option value="reptile">Reptile</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="allergy_ok">🤧 Allergy Friendly?</label>
+                <select name="allergy_ok" id="allergy_ok" required>
+                    <option value="">-- Select --</option>
+                    <option value="yes">Yes (Hypoallergenic)</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="housing_need">🏡 Housing Type</label>
+                <select name="housing_need" id="housing_need" required>
+                    <option value="">-- Select --</option>
+                    <option value="none">none</option>
+                    <option value="cage">Cage</option>
+                    <option value="tank">Tank</option>
+                    <option value="terrarium">Terrarium</option>
+                    <option value="pond">pond</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                🔍 Analyze Clustering
+            </button>
+        </form>
+        
+        <a href="/" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

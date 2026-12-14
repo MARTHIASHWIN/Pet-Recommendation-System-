@@ -1,0 +1,9 @@
+pet,cost,kids_ok,type,allergy_ok,housing_need,care_time
+goldfish,200,yes,fish,yes,low,10.0
+hamster_syrian,500,yes,mammal,no,medium,20.0
+rabbit_dutch,1500,yes,mammal,yes,medium,30.0
+dog_pug,3000,yes,mammal,yes,medium,60.0
+cat_siamese,3500,no,mammal,no,high,45.0
+dog_labrador,4000,yes,mammal,yes,high,90.0
+koi,1500,no,fish,yes,low,15.0
+dog_german_shepherd,5500,no,mammal,no,high,120.0
